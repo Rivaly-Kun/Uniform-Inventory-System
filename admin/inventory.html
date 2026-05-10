@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manage Inventory - STI Inventory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body data-page="inventory">
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <div class="brand">STI Inventory</div>
+        <nav class="nav-links">
+          <a class="nav-link" data-link="dashboard" href="/admin/dashboard.html"
+            >Dashboard</a
+          >
+          <a class="nav-link" data-link="inventory" href="/admin/inventory.html"
+            >Manage Inventory</a
+          >
+          <a class="nav-link" data-link="logs" href="/admin/logs.html"
+            >Stock Logs</a
+          >
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="page-header reveal" style="--delay: 0.05s">
+          <div>
+            <h1>Manage Inventory</h1>
+            <p>Add, update, and track uniform stock.</p>
+          </div>
+          <div>
+            <button id="addUniformBtn" class="btn btn-primary">
+              Add Uniform
+            </button>
+            <button id="printBtn" class="btn btn-outline">Print Report</button>
+            <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+          </div>
+        </div>
+
+        <div class="filters reveal" style="--delay: 0.12s">
+          <input
+            id="adminSearch"
+            class="input"
+            type="text"
+            placeholder="Search by name"
+          />
+          <select id="adminCategory" class="select">
+            <option value="">All Categories</option>
+            <option value="Uniform">Uniform</option>
+            <option value="PE">PE</option>
+            <option value="STI Shirt">STI Shirt</option>
+          </select>
+          <select id="adminDepartment" class="select">
+            <option value="">All Departments</option>
+            <option value="College">College</option>
+            <option value="Senior High">Senior High</option>
+          </select>
+          <select id="adminSize" class="select">
+            <option value="">All Sizes</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+        </div>
+
+        <table class="table reveal" style="--delay: 0.18s">
+          <thead>
+            <tr>
+              <th>Uniform</th>
+              <th>Department</th>
+              <th>Size</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Status</th>
+              <th>Actions</th>
+              <th>Stock Move</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody"></tbody>
+        </table>
+      </main>
+    </div>
+
+    <div id="uniformModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="uniformModalTitle">Add Uniform</h2>
+          <button
+            class="btn btn-ghost"
+            type="button"
+            onclick="this.closest('.modal').classList.remove('open')"
+          >
+            Close
+          </button>
+        </div>
+        <form id="uniformForm">
+          <div class="form-grid">
+            <label>
+              Name
+              <input class="input" name="name" required />
+            </label>
+            <label>
+              Category
+              <select class="select" name="category" required>
+                <option value="Uniform">Uniform</option>
+                <option value="PE">PE</option>
+                <option value="STI Shirt">STI Shirt</option>
+              </select>
+            </label>
+            <label>
+              Department
+              <select class="select" name="department" required>
+                <option value="College">College</option>
+                <option value="Senior High">Senior High</option>
+              </select>
+            </label>
+            <label>
+              Size
+              <select class="select" name="size" required>
+                <option value="XS">XS</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+              </select>
+            </label>
+            <label>
+              Price
+              <input
+                class="input"
+                type="number"
+                name="price"
+                step="0.01"
+                min="0"
+                required
+              />
+            </label>
+            <label>
+              Stock
+              <input
+                class="input"
+                type="number"
+                name="stock"
+                min="0"
+                required
+              />
+            </label>
+          </div>
+
+          <label>
+            Image
+            <input
+              class="input"
+              type="file"
+              name="image"
+              id="imageInput"
+              accept="image/*"
+            />
+          </label>
+          <img id="imagePreview" class="image-preview" src="" alt="Preview" />
+
+          <div class="form-message" id="uniformMessage"></div>
+          <div class="modal-actions">
+            <button
+              class="btn btn-outline"
+              type="button"
+              onclick="this.closest('.modal').classList.remove('open')"
+            >
+              Cancel
+            </button>
+            <button class="btn btn-primary" type="submit">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="stockModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="stockModalTitle">Stock Update</h2>
+          <button
+            class="btn btn-ghost"
+            type="button"
+            onclick="this.closest('.modal').classList.remove('open')"
+          >
+            Close
+          </button>
+        </div>
+        <form id="stockForm">
+          <input type="hidden" id="stockUniformId" />
+          <input type="hidden" id="stockAction" />
+          <label>
+            Quantity
+            <input
+              class="input"
+              type="number"
+              name="quantity"
+              min="1"
+              required
+            />
+          </label>
+          <label>
+            Remarks
+            <textarea
+              class="textarea"
+              name="remarks"
+              placeholder="Optional notes"
+            ></textarea>
+          </label>
+          <div class="form-message" id="stockMessage"></div>
+          <div class="modal-actions">
+            <button
+              class="btn btn-outline"
+              type="button"
+              onclick="this.closest('.modal').classList.remove('open')"
+            >
+              Cancel
+            </button>
+            <button class="btn btn-primary" type="submit">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="confirmModal" class="modal">
+      <div class="modal-content small">
+        <h3>Confirm action</h3>
+        <p id="confirmText"></p>
+        <div class="modal-actions">
+          <button id="confirmCancel" class="btn btn-outline" type="button">
+            Cancel
+          </button>
+          <button id="confirmOk" class="btn btn-primary" type="button">
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+  </body>
+</html>

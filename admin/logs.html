@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stock Logs - STI Inventory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body data-page="logs">
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <div class="brand">STI Inventory</div>
+        <nav class="nav-links">
+          <a class="nav-link" data-link="dashboard" href="/admin/dashboard.html"
+            >Dashboard</a
+          >
+          <a class="nav-link" data-link="inventory" href="/admin/inventory.html"
+            >Manage Inventory</a
+          >
+          <a class="nav-link" data-link="logs" href="/admin/logs.html"
+            >Stock Logs</a
+          >
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="page-header reveal" style="--delay: 0.05s">
+          <div>
+            <h1>Stock Movement Logs</h1>
+            <p>Track every stock add and reduction activity.</p>
+          </div>
+          <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+        </div>
+
+        <table class="table reveal" style="--delay: 0.12s">
+          <thead>
+            <tr>
+              <th>Uniform</th>
+              <th>Action</th>
+              <th>Quantity</th>
+              <th>Remarks</th>
+              <th>Department</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="logsTableBody"></tbody>
+        </table>
+      </main>
+    </div>
+
+    <script src="../js/admin.js"></script>
+  </body>
+</html>

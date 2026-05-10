@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard - STI Inventory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <div class="brand">STI Inventory</div>
+        <nav class="nav-links">
+          <a class="nav-link" data-link="dashboard" href="/admin/dashboard.html"
+            >Dashboard</a
+          >
+          <a class="nav-link" data-link="inventory" href="/admin/inventory.html"
+            >Manage Inventory</a
+          >
+          <a class="nav-link" data-link="logs" href="/admin/logs.html"
+            >Stock Logs</a
+          >
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="page-header reveal" style="--delay: 0.05s">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Monitor inventory health and recent activity.</p>
+          </div>
+          <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+        </div>
+
+        <div class="card-grid">
+          <div class="stat-card reveal" style="--delay: 0.1s">
+            <div>Total Stocks</div>
+            <h3 id="totalStocks">0</h3>
+          </div>
+          <div class="stat-card reveal" style="--delay: 0.16s">
+            <div>Low Stock Items</div>
+            <h3 id="lowStockItems">0</h3>
+          </div>
+          <div class="stat-card reveal" style="--delay: 0.22s">
+            <div>Total Uniform Types</div>
+            <h3 id="totalUniformTypes">0</h3>
+          </div>
+          <div class="stat-card reveal" style="--delay: 0.28s">
+            <div>Recently Added</div>
+            <h3 id="recentlyAdded">0</h3>
+          </div>
+        </div>
+
+        <section class="panel reveal" style="--delay: 0.34s">
+          <h2>Low stock alerts</h2>
+          <div id="lowStockList" class="list"></div>
+        </section>
+
+        <section class="panel reveal" style="--delay: 0.4s">
+          <h2>Recently added</h2>
+          <div id="recentList" class="list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../js/admin.js"></script>
+  </body>
+</html>

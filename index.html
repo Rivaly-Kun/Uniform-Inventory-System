@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>STI Uniform Inventory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="home">
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="/">STI Uniforms</a>
+        <nav class="nav-links">
+          <a href="/">Home</a>
+          <a href="/inventory">Inventory</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal" style="--delay: 0.05s">
+            <div class="hero-badge">Live inventory · Updated daily</div>
+            <h1>Uniform availability made simple.</h1>
+            <p>
+              Browse STI uniforms and shirts in real time. Search by name,
+              filter by department and size, and see stock status instantly.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/inventory">Browse Inventory</a>
+            </div>
+            <div class="metric-row">
+              <div class="metric">Live stock visibility</div>
+              <div class="metric">Low stock alerts</div>
+              <div class="metric">Fast search</div>
+            </div>
+          </div>
+          <div class="hero-card reveal" style="--delay: 0.18s">
+            <h3>Quick checklist</h3>
+            <p>Use the public inventory to find the right uniform faster.</p>
+            <div class="metric-row">
+              <div class="metric">Search by name</div>
+              <div class="metric">Filter sizes</div>
+              <div class="metric">View price</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-title reveal" style="--delay: 0.05s">
+            <h2>Why students love this system</h2>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card reveal" style="--delay: 0.08s">
+              <h4>Clear stock status</h4>
+              <p>Know if an item is available, low stock, or out of stock.</p>
+            </div>
+            <div class="feature-card reveal" style="--delay: 0.16s">
+              <h4>Fast filters</h4>
+              <p>Find uniforms by department, category, and size in seconds.</p>
+            </div>
+            <div class="feature-card reveal" style="--delay: 0.24s">
+              <h4>Mobile ready</h4>
+              <p>Clean and responsive layout for phones and tablets.</p>
+            </div>
+            <div class="feature-card reveal" style="--delay: 0.32s">
+              <h4>Updated pricing</h4>
+              <p>Always see the latest price before visiting the store.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-title reveal" style="--delay: 0.05s">
+            <h2>Featured inventory</h2>
+            <a class="btn btn-outline" href="/inventory">View all</a>
+          </div>
+          <div id="featuredGrid" class="grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">STI Uniform Inventory and Availability System</div>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
